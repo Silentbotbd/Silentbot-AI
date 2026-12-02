@@ -1,10 +1,10 @@
 {
-  "name": "ai-chatbot",
-  "version": "3.1.0",
+  "name": "silentbot-ai",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
-    "build": "tsx lib/db/migrate && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "npx ultracite@latest check",
     "format": "npx ultracite@latest fix",
