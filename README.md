@@ -1,13 +1,13 @@
-# Silentbot AI [Enterprise Server]
+# Silentbot AI
 
 **Status:** ONLINE  
-**Version:** 3.1.0 (Enterprise)
+**Version:** 1.5.0
 
 Silentbot AI is a production-grade AI Chatbot platform built with Next.js 16, Vercel AI SDK, and Enterprise-grade observability. It supports multi-model routing (Google Gemini, xAI, OpenAI), resumable streams, and full session replay analytics.
 
 ## 🚀 Quick Start (Production)
 http://silentbotai.com
-http://silentbot.online 
+[http://silentbot.online ](https://silentbot.online/silent-bot)
 
 # Silentbot-AI
 
