@@ -1,12 +1,5 @@
-import { start } from "workflow/api";
-import { handleUserSignup } from "@/workflows/user-signup";
-import { NextResponse } from "next/server";
-
-export async function POST(request: Request) {
- const { email } = await request.json();
- // Executes asynchronously and doesn't block your app
- await start(handleUserSignup, [email]);
- return NextResponse.json({
-  message: "User signup workflow started",
- });
+// Historical tutorial workflow is not the authenticated registration flow.
+// Keep the path and history; do not accept an unauthenticated email as authorization.
+export function POST() {
+  return Response.json({ error: "Tutorial signup workflow is disabled." }, { status: 410 });
 }
