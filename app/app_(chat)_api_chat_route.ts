@@ -1,10 +1,3 @@
-// ... earlier code omitted for brevity ...
-    console.error(
-      `Unhandled error in chat API:${siteUrl}/api/chat`,
-      error,
-      {
-        vercelId,
-      }
-    );
-    return new ChatSDKError("offline:chat").toResponse();
-// ...
+// Historical partial snippet preserved in Git history. The real handler lives
+// at app/(chat)/api/chat/route.ts. Keep this compatibility path inert.
+export {};

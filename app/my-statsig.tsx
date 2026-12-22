@@ -1,20 +1,8 @@
 "use client";
 
-import React from "react";
-import { StatsigProvider, useClientAsyncInit } from '@statsig/react-bindings';
-import { StatsigAutoCapturePlugin } from '@statsig/web-analytics';
-import { StatsigSessionReplayPlugin } from '@statsig/session-replay';
+// Keep the existing wrapper and children unchanged; no capture or replay.
+import type { ReactNode } from "react";
 
-export default function MyStatsig({ children }: { children: React.ReactNode }) {
-  const { client } = useClientAsyncInit(
-    process.env.NEXT_PUBLIC_STATSIG_CLIENT_KEY || "",
-    { userID: 'a-user' }, 
-    { plugins: [ new StatsigAutoCapturePlugin(), new StatsigSessionReplayPlugin() ] },
-  );
-
-  return (
-    <StatsigProvider client={client} loadingComponent={<div>Loading...</div>}>
-      {children}
-    </StatsigProvider>
-  );
+export default function MyStatsig({ children }: { children: ReactNode }) {
+  return children;
 }
