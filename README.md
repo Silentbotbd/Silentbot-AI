@@ -1,7 +1,8 @@
 # SilentBot AI
 
 **Release reference:** 1.5.0  
-**Website:** [silentbotai.com](https://silentbotai.com/)
+**Website:** [silentbotai.com](https://silentbotai.com/)  
+**Support terminal:** [silentbot.online/silent-bot](https://silentbot.online/silent-bot)
 
 SilentBot AI is the Silent Bot Online assistant project. The target is a first-party response system that answers supported questions from Silent Bot Online's verified information and handles documented keywords through explicit rules. It should say when it has no verified answer. This is a release goal, not a claim that it is already deployed or that a proprietary language model exists.
 
