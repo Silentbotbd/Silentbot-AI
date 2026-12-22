@@ -1,72 +1,19 @@
-# Silentbot AI [Enterprise Server]
+# SilentBot AI
 
-**Status:** ONLINE  
-**Version:** 3.1.0 (Enterprise)
+**Release reference:** 1.5.0  
+**Website:** [silentbotai.com](https://silentbotai.com/)
 
-Silentbot AI is a production-grade AI Chatbot platform built with Next.js 16, Vercel AI SDK, and Enterprise-grade observability. It supports multi-model routing (Google Gemini, xAI, OpenAI), resumable streams, and full session replay analytics.
+SilentBot AI is the Silent Bot Online assistant project. The target is a first-party response system that answers supported questions from Silent Bot Online's verified information and handles documented keywords through explicit rules. It should say when it has no verified answer. This is a release goal, not a claim that it is already deployed or that a proprietary language model exists.
 
-## 🚀 Quick Start (Production)
-http://silentbotai.com
-http://silentbot.online 
+## Website and repository
 
-# Silentbot-AI
+The production website and this repository are separate release targets. Do not treat a commit here as a website deployment. The existing website layout should be preserved during backend repairs. A page that opens is not proof that its database or response endpoints are working.
 
-## System Architecture
+## Production roadmap
 
-Silentbot-AI is organized as a multi-service platform that connects user-facing experiences to an AI orchestration layer and persistent data stores.
+1. **Restore and verify the current backend.** Identify the deployed source, back up files and the existing database, verify the database connection and grants, and retain a rollback copy. Never publish credentials, backups, or user records.
+2. **Keep the input and output contract.** Route a question to verified public information, or match an explicit product keyword. Return the answer, its source where relevant, or a clear limit. User text is not a system command and must never execute as shell code.
+3. **Prove it on staging.** Verify Bengali and English questions, supported keywords, unsupported requests, failure handling, and the same desktop/mobile template. Do not count demo fallback text as a server response.
+4. **Release responsibly.** Review the source change, run tests, verify a staging restore, deploy the tested backend, and recheck the same public user flows. Record the source commit and rollback reference. Disable obsolete provider configuration only after the replacement passes.
 
-### Services
-
-- **Web app (`apps/web`)**: React + Vite frontend that renders the user experience and calls the backend API.
-- **Backend API (`apps/backend`)**: FastAPI service that handles orchestration, session management, tool routing, and exposes health endpoints.
-- **Model gateway (planned)**: Provider connectors for LLMs, tool calling, and evaluation workflows.
-- **Worker/queue (planned)**: Background processing for ingestion, indexing, and scheduled tasks.
-
-### Data Stores
-
-- **Primary database (planned)**: PostgreSQL for user data, conversations, and metadata.
-- **Vector store (planned)**: pgvector or a managed vector database for embeddings and retrieval.
-- **Object storage (planned)**: Blob store for documents, logs, and model artifacts.
-
-### AI Pipeline
-
-1. **Ingestion**: Capture user inputs and documents via the API.
-2. **Indexing**: Generate embeddings and store them in the vector store.
-3. **Retrieval**: Fetch relevant context for the user query.
-4. **Generation**: Call the model gateway and assemble the response.
-5. **Delivery**: Return results to the web app and persist conversation state.
-
-## Components and Interaction
-
-1. The **web app** calls the **backend API** for chat, ingestion, and retrieval endpoints.
-2. The **backend API** persists metadata in the **primary database** and triggers **worker jobs**.
-3. **Workers** create embeddings, store them in the **vector store**, and update the **primary database**.
-4. The **backend API** queries the **vector store** and **model gateway** to produce responses.
-
-## Repository Layout
-
-```
-apps/
-  backend/   # FastAPI service (entry: app/main.py)
-  web/       # React web app (entry: src/main.jsx)
-```
-
-## Getting Started
-
-### Backend
-
-```bash
-cd apps/backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-
-### Frontend
-
-```bash
-cd apps/web
-npm install
-npm run dev
-``
+No model-provider, resumable-stream, or session-replay capability is claimed as part of this release documentation.
