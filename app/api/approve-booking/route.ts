@@ -1,12 +1,5 @@
-import { bookingApprovalHook } from "@/workflows/chat/steps/tools";
-
-export async function POST(request: Request) {
-  const { toolCallId, approved, comment } = await request.json();
-  
-  await bookingApprovalHook.resume(toolCallId, { 
-    approved,
-    comment,
-  });
-  
-  return Response.json({ success: true });
+// A toolCallId alone cannot authorize a workflow approval.
+// Do not resume an arbitrary booking hook from a public request body.
+export function POST() {
+  return Response.json({ error: "Unverified booking approval workflow is disabled." }, { status: 410 });
 }
